@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CartWitness Test Shop</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="shop">
+    <div class="shop">
+      <header class="shop-bar">
+        <span class="shop-brand">CartWitness Goods</span>
+        <span class="shop-meta">Field study № 01 · Local fixture</span>
+        <span class="shop-build" data-mode-label>Buggy build</span>
+      </header>
+
+      <main class="shop-main">
+        <section class="shop-copy" aria-labelledby="product-title">
+          <p class="eyebrow">Original local-only fixture. No live shop or checkout.</p>
+          <h1 id="product-title">Field<br /><em>Shell</em><br />01</h1>
+          <p class="lede">
+            A boxy cotton overshirt cut for long sessions and short network traces.
+            Four pockets, one placket, zero real payments.
+          </p>
+          <dl class="specs">
+            <div><dt>Lot</dt><dd>CW-01</dd></div>
+            <div><dt>Cloth</dt><dd>12 oz canvas</dd></div>
+            <div><dt>Tested</dt><dd>On 127.0.0.1</dd></div>
+          </dl>
+        </section>
+
+        <section class="shop-card" aria-label="Product purchase panel">
+          <div class="art">
+            <svg viewBox="0 0 420 420" role="img" aria-label="Original illustration of the Field Shell 01 overshirt">
+              <circle cx="324" cy="90" r="52" fill="#d7ff3f" stroke="#111110" stroke-width="4" />
+              <text x="324" y="97" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="18" fill="#111110">01</text>
+              <path d="M154 104 L192 86 L210 112 L228 86 L266 104 L318 138 L354 246 L312 266 L288 204 L288 358 L132 358 L132 204 L108 266 L66 246 L102 138 Z" fill="#111110" opacity=".9" transform="translate(8 8)" />
+              <path d="M154 104 L192 86 L210 112 L228 86 L266 104 L318 138 L354 246 L312 266 L288 204 L288 358 L132 358 L132 204 L108 266 L66 246 L102 138 Z" fill="#f2efe6" stroke="#111110" stroke-width="6" stroke-linejoin="round" />
+              <path d="M192 86 L210 152 L228 86" fill="#d7ff3f" stroke="#111110" stroke-width="6" stroke-linejoin="round" />
+              <line x1="210" y1="152" x2="210" y2="358" stroke="#111110" stroke-width="5" />
+              <line x1="150" y1="126" x2="150" y2="346" stroke="#111110" stroke-width="2" stroke-dasharray="5 6" />
+              <line x1="270" y1="126" x2="270" y2="346" stroke="#111110" stroke-width="2" stroke-dasharray="5 6" />
+              <rect x="150" y="232" width="44" height="52" fill="#ff5c2b" stroke="#111110" stroke-width="5" />
+              <rect x="226" y="232" width="44" height="52" fill="#f2efe6" stroke="#111110" stroke-width="5" />
+              <line x1="150" y1="250" x2="194" y2="250" stroke="#111110" stroke-width="4" />
+              <line x1="226" y1="250" x2="270" y2="250" stroke="#111110" stroke-width="4" />
+              <circle cx="210" cy="186" r="7" fill="#111110" />
+              <circle cx="210" cy="222" r="7" fill="#111110" />
+              <circle cx="210" cy="304" r="7" fill="#111110" />
+              <circle cx="210" cy="338" r="7" fill="#111110" />
+              <rect x="64" y="244" width="44" height="20" rx="10" fill="#111110" transform="rotate(-24 86 254)" />
+              <rect x="312" y="244" width="44" height="20" rx="10" fill="#111110" transform="rotate(24 334 254)" />
+              <g transform="rotate(-8 300 150)">
+                <rect x="278" y="132" width="48" height="30" fill="#d7ff3f" stroke="#111110" stroke-width="4" />
+                <text x="302" y="152" text-anchor="middle" font-family="Menlo, monospace" font-weight="700" font-size="11" fill="#111110">CW-01</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="buy">
+            <div class="price-row">
+              <strong>$148</strong>
+              <span>Local pickup only</span>
+            </div>
+
+            <fieldset class="size-field">
+              <legend>Select size</legend>
+              <div class="sizes">
+                <label><input type="radio" name="size" value="XS" checked /> <span>XS</span></label>
+                <label><input type="radio" name="size" value="M" /> <span>M</span></label>
+                <label><input type="radio" name="size" value="L" /> <span>L</span></label>
+              </div>
+            </fieldset>
+
+            <div class="readout">
+              <div>
+                <span class="k">Selected</span>
+                <span class="v" data-testid="selected-size">XS</span>
+              </div>
+              <div>
+                <span class="k">Variant lookup</span>
+                <span class="status" data-testid="lookup" role="status" data-state="pending">Checking XS</span>
+              </div>
+            </div>
+
+            <button type="button" class="add-btn" data-testid="add" disabled>
+              <span>Add to cart</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <div class="cart-box">
+              <span class="k">Cart receipt</span>
+              <span class="cart-val" data-testid="cart"></span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

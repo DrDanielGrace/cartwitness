@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CartWitness — Developer Console</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="console">
+    <div class="cw">
+      <header class="cw-top">
+        <div class="cw-brand">
+          <span class="cw-logo" aria-hidden="true">CW</span>
+          <div>
+            <strong>CARTWITNESS</strong>
+            <span>Cart integrity, witnessed.</span>
+          </div>
+        </div>
+        <div class="cw-top-meta" aria-label="Environment">
+          <span>Local fixture</span>
+          <span>127.0.0.1:4173</span>
+          <span>No live store</span>
+          <a class="cw-top-link" href="/prints">Print shop fixture &#8594;</a>
+        </div>
+      </header>
+
+      <main class="cw-grid">
+        <section class="cw-left" aria-label="Storefront preview">
+          <div class="cw-stage-bar">
+            <div>
+              <span class="cw-index" aria-hidden="true">01</span>
+              <span>Storefront · live iframe</span>
+            </div>
+            <div class="cw-mode" role="group" aria-label="Shop build">
+              <button type="button" data-mode="bug" aria-pressed="true">Buggy</button>
+              <button type="button" data-mode="fixed" aria-pressed="false">Fixed</button>
+            </div>
+          </div>
+
+          <div class="cw-frame-wrap">
+            <iframe id="shop-frame" title="CartWitness local test shop"></iframe>
+          </div>
+
+          <p class="cw-stage-foot">
+            <span>Same shop logic · two builds</span>
+            <span id="mode-caption">LIVE SHOP · /?mode=bug</span>
+          </p>
+        </section>
+
+        <aside class="cw-right" aria-label="Witness inspector">
+          <section class="cw-controls" aria-labelledby="controls-title">
+            <div class="cw-section-head">
+              <h2 id="controls-title">Witness controls</h2>
+              <span class="cw-step">Steps 01–04</span>
+            </div>
+            <ol class="cw-steps">
+              <li><span><b>Arm</b> the variant hold.</span></li>
+              <li><span><b>Pick a size</b> in the shop.</span></li>
+              <li><span><b>Add to cart</b> while the lookup is held.</span></li>
+              <li><span><b>Replay</b> the same choice on the fixed shop.</span></li>
+            </ol>
+            <div class="cw-button-grid">
+              <button id="hold-toggle" class="cw-btn cw-btn--hold" type="button" aria-pressed="false">
+                Hold variant response
+              </button>
+              <button id="release-variant" class="cw-btn" type="button" disabled>
+                Release variant
+              </button>
+              <button id="replay-fixed" class="cw-btn cw-btn--signal" type="button" disabled>
+                Replay on fixed
+              </button>
+              <button id="reset-run" class="cw-btn" type="button">
+                Clear &amp; start over
+              </button>
+            </div>
+            <p id="live-status" class="cw-live" role="status">Loading local shop…</p>
+            <p id="run-notice" class="cw-notice"></p>
+          </section>
+
+          <section class="cw-receipt" aria-labelledby="receipt-title">
+            <div class="cw-receipt-top">
+              <h2 id="receipt-title">Witness receipt</h2>
+              <span id="run-label">Awaiting first witness</span>
+            </div>
+
+            <div class="cw-fields">
+              <div>
+                <span class="cw-k">Visible size at click</span>
+                <strong id="field-visible">—</strong>
+              </div>
+              <div>
+                <span class="cw-k">Expected variant</span>
+                <strong id="field-expected">—</strong>
+              </div>
+              <div>
+                <span class="cw-k">Shop-reported intent (sent)</span>
+                <strong id="field-sent">—</strong>
+              </div>
+              <div>
+                <span class="cw-k">Observed network receipt</span>
+                <strong id="field-returned">—</strong>
+              </div>
+            </div>
+
+            <div class="cw-verdicts">
+              <div>
+                <span class="cw-k">Request</span>
+                <span id="verdict-request" class="cw-chip" data-outcome="idle">IDLE</span>
+              </div>
+              <div>
+                <span class="cw-k">Receipt</span>
+                <span id="verdict-receipt" class="cw-chip" data-outcome="idle">IDLE</span>
+              </div>
+              <div>
+                <span class="cw-k">Overall</span>
+                <span id="verdict-overall" class="cw-chip cw-chip--lg" data-outcome="idle">IDLE</span>
+              </div>
+            </div>
+
+            <p class="cw-receipt-note">
+              Verdicts come from <code>compare()</code> in src/checker.ts — never hand-set. The outgoing
+              ID is shop-reported intent; the returned item is the observed <code>/api/cart</code>
+              response, and a failed transport stays unconfirmed.
+            </p>
+
+            <div id="ledger" class="cw-ledger" aria-live="polite"></div>
+          </section>
+
+          <section class="cw-evidence" aria-labelledby="evidence-title">
+            <div class="cw-section-head">
+              <h2 id="evidence-title">Redacted evidence</h2>
+              <button id="export-evidence" class="cw-btn cw-btn--small" type="button" disabled>
+                Export JSON
+              </button>
+            </div>
+            <pre id="json-preview" class="cw-json">{}</pre>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/console.js"></script>
+  </body>
+</html>

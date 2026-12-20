@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meridian Press — CartWitness Print Shop</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/prints.css" />
+  </head>
+  <body class="prints">
+    <div class="pr">
+      <header class="pr-bar">
+        <a class="pr-back" href="/">&#8592; CartWitness console</a>
+        <span class="pr-brand">Meridian Press</span>
+        <span class="pr-build" data-mode-label>Buggy build</span>
+      </header>
+
+      <nav class="pr-modes" aria-label="Print shop build">
+        <span class="pr-modes-k">Build</span>
+        <a href="/prints?mode=bug">Buggy</a>
+        <a href="/prints?mode=fixed">Fixed</a>
+      </nav>
+
+      <main class="pr-main">
+        <section class="pr-copy" aria-labelledby="print-title">
+          <p class="pr-edition">Edition of 40 &#183; Local fixture &#8470; 02</p>
+          <h1 id="print-title">Meridian <em>Line</em></h1>
+          <p class="pr-lede">
+            A two-plate reduction print pulled by hand: one pass for the ridge, one for the
+            low sun. Printed on cotton rag, sold only on loopback.
+          </p>
+          <svg class="pr-art" viewBox="0 0 420 420" role="img" aria-label="Abstract linocut print of a low sun over layered ridgelines">
+            <rect x="0" y="0" width="420" height="420" fill="#211d31" />
+            <circle cx="210" cy="196" r="88" fill="#e2844e" stroke="#efe3cd" stroke-width="5" />
+            <circle cx="210" cy="196" r="62" fill="none" stroke="#efe3cd" stroke-width="3" stroke-dasharray="7 8" />
+            <path d="M0 268 L84 216 L150 262 L222 208 L296 264 L360 224 L420 266 L420 420 L0 420 Z" fill="#3a3350" stroke="#efe3cd" stroke-width="5" stroke-linejoin="round" />
+            <path d="M0 320 L96 274 L178 322 L268 276 L344 324 L420 292 L420 420 L0 420 Z" fill="#57506f" stroke="#efe3cd" stroke-width="5" stroke-linejoin="round" />
+            <path d="M0 372 L120 336 L232 378 L330 344 L420 374 L420 420 L0 420 Z" fill="#efe3cd" stroke="#211d31" stroke-width="5" stroke-linejoin="round" />
+            <g transform="rotate(-6 60 74)">
+              <rect x="38" y="58" width="70" height="34" fill="#e2844e" stroke="#efe3cd" stroke-width="4" />
+              <text x="73" y="80" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="13" fill="#211d31">MP-02</text>
+            </g>
+            <line x1="24" y1="24" x2="396" y2="24" stroke="#efe3cd" stroke-width="3" />
+            <line x1="24" y1="396" x2="396" y2="396" stroke="#efe3cd" stroke-width="3" />
+          </svg>
+        </section>
+
+        <section class="pr-card" aria-label="Print purchase panel">
+          <div class="pr-price">
+            <strong>&#163;65</strong>
+            <span>Unframed &#183; shipped nowhere</span>
+          </div>
+
+          <div class="pr-selects">
+            <div class="pr-field">
+              <label for="colour">Colour</label>
+              <select id="colour">
+                <option value="Ink" selected>Ink</option>
+                <option value="Clay">Clay</option>
+              </select>
+            </div>
+            <div class="pr-field">
+              <label for="format">Format</label>
+              <select id="format">
+                <option value="A4" selected>A4</option>
+                <option value="A3">A3</option>
+              </select>
+            </div>
+          </div>
+
+          <dl class="pr-readout">
+            <div>
+              <dt>Selection</dt>
+              <dd id="choice">Ink A4</dd>
+            </div>
+            <div>
+              <dt>Availability</dt>
+              <dd id="availability" role="status" data-state="available">Available</dd>
+            </div>
+          </dl>
+
+          <button type="button" id="buy" class="pr-buy">Add to bag</button>
+
+          <div class="pr-receipt">
+            <span class="pr-k">Bag receipt</span>
+            <span id="receipt" class="pr-v"></span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="pr-foot">
+        <p>
+          Local-only fixture. This print shop is an independent simulation: the buggy build
+          silently substitutes an in-stock print (Clay A4, sku 810) when the sold-out Clay A3
+          is chosen &#8212; a simulated checkout defect, not a real merchant issue. No live
+          store, payment or customer data is involved.
+        </p>
+      </footer>
+    </div>
+    <script type="module" src="/prints.js"></script>
+  </body>
+</html>

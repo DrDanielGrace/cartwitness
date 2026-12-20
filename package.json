@@ -1,0 +1,14 @@
+{
+  "name": "cartwitness",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run build && node server.mjs",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "typescript": "5.9.3"
+  }
+}
