@@ -1,12 +1,12 @@
 :root {
-  --cream: #f6f1e4;
-  --paper: #fffdf6;
-  --ink: #14130f;
-  --muted: #615c4f;
-  --orange: #ff5c2b;
-  --orange-dark: #d84316;
-  --line: rgba(20, 19, 15, 0.24);
-  --green: #1f6b3a;
+  --cream: #F2EFE6;
+  --paper: #FCFAF7;
+  --ink: #11151D;
+  --muted: #555F71;
+  --orange: #3557B7;
+  --orange-dark: #29469B;
+  --line: rgba(17, 21, 29, 0.24);
+  --green: #17794A;
   --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --display: Impact, Haettenschweiler, "Arial Narrow Bold", "Helvetica Neue", Arial, sans-serif;
@@ -24,7 +24,7 @@ body {
 body.chk {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 94% 6%, rgba(255, 92, 43, 0.14) 0 130px, transparent 131px),
+    radial-gradient(circle at 94% 6%, rgba(53, 87, 183, 0.14) 0 130px, transparent 131px),
     var(--cream);
   color: var(--ink);
   font-family: var(--sans);
@@ -113,7 +113,7 @@ body.chk {
   max-width: 58ch;
   font-size: 17px;
   line-height: 1.6;
-  color: #2f2c25;
+  color: #434B5E;
 }
 
 .chk-form {
@@ -155,7 +155,7 @@ body.chk {
 }
 
 .chk-field input::placeholder {
-  color: #8d8778;
+  color: #555F71;
 }
 
 .chk-field input:focus-visible {
@@ -166,8 +166,8 @@ body.chk {
 .chk-alt {
   margin: 0;
   padding: 14px 16px 16px;
-  border: 1px dashed rgba(20, 19, 15, 0.55);
-  background: rgba(255, 253, 246, 0.62);
+  border: 1px dashed rgba(17, 21, 29, 0.55);
+  background: rgba(252, 250, 247, 0.62);
   min-width: 0;
 }
 
@@ -197,7 +197,7 @@ body.chk {
   padding: 12px 26px;
   border: 3px solid var(--ink);
   background: var(--orange);
-  color: var(--ink);
+  color: #FFFFFF;
   font: 900 19px/1 var(--display);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -209,7 +209,7 @@ body.chk {
 .chk-cta:hover {
   transform: translate(-2px, -2px);
   box-shadow: 7px 7px 0 var(--ink);
-  background: #ff7a50;
+  background: #29469B;
 }
 
 .chk-cta:active {
@@ -389,15 +389,15 @@ body.chk {
 }
 
 .chk-chip[data-outcome="match"] {
-  background: var(--green);
-  border-color: var(--green);
+  background: #17794A;
+  border-color: #FFFFFF;
   color: #fff;
 }
 
 .chk-chip[data-outcome="mismatch"] {
-  background: var(--orange);
-  border-color: var(--ink);
-  color: var(--ink);
+  background: #B42318;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
   box-shadow: 3px 3px 0 var(--ink);
 }
 
@@ -408,8 +408,8 @@ body.chk {
 
 .chk-chip[data-outcome="idle"] {
   border-style: dashed;
-  border-color: rgba(20, 19, 15, 0.35);
-  color: #8a8476;
+  border-color: rgba(17, 21, 29, 0.35);
+  color: #555F71;
 }
 
 .chk-result {
@@ -428,26 +428,26 @@ body.chk {
   margin: 8px 0 0;
   font-size: 15px;
   line-height: 1.55;
-  color: #302d26;
+  color: #434B5E;
   overflow-wrap: anywhere;
 }
 
 .chk-result[data-outcome="match"] {
-  background: #dcefdc;
-  border-color: var(--green);
+  background: #E6F5EC;
+  border-color: #17794A;
 }
 
 .chk-result[data-outcome="match"] .chk-result-head {
-  color: var(--green);
+  color: #17794A;
 }
 
 .chk-result[data-outcome="mismatch"] {
-  background: #ffe0d2;
-  border-color: var(--orange-dark);
+  background: #FDECEA;
+  border-color: #B42318;
 }
 
 .chk-result[data-outcome="mismatch"] .chk-result-head {
-  color: #9a2c0c;
+  color: #B42318;
 }
 
 .chk-result[data-outcome="inconclusive"],
@@ -458,7 +458,7 @@ body.chk {
 .chk-dev {
   padding: 20px 22px;
   border: 2px solid var(--ink);
-  background: rgba(255, 253, 246, 0.7);
+  background: rgba(252, 250, 247, 0.7);
 }
 
 .chk-dev h2 {
@@ -475,7 +475,7 @@ body.chk {
   padding-left: 20px;
   font-size: 15px;
   line-height: 1.55;
-  color: #302d26;
+  color: #434B5E;
 }
 
 .chk-dev code {

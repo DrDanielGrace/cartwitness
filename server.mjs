@@ -22,6 +22,10 @@ const PRINTS_ITEMS = {
 };
 
 const STATIC = new Map([
+  ['/favicon.svg', ['favicon.svg', 'image/svg+xml']],
+  ['/favicon-32.png', ['favicon-32.png', 'image/png']],
+  ['/apple-touch-icon.png', ['apple-touch-icon.png', 'image/png']],
+  ['/cartwitness-share.png', ['cartwitness-share.png', 'image/png']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
   ['/app.js', ['dist/app.js', 'text/javascript; charset=utf-8']],
   ['/console.js', ['dist/console.js', 'text/javascript; charset=utf-8']],
@@ -110,18 +114,19 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  if (method === 'GET' && url.pathname === '/') {
+  const readPage = method === 'GET' || method === 'HEAD';
+  if (readPage && url.pathname === '/') {
     const file = url.searchParams.has('mode') ? 'index.html' : 'console.html';
     sendFile(res, file, 'text/html; charset=utf-8');
     return;
   }
 
-  if (method === 'GET' && url.pathname === '/prints') {
+  if (readPage && url.pathname === '/prints') {
     sendFile(res, 'prints.html', 'text/html; charset=utf-8');
     return;
   }
 
-  if (method === 'GET' && STATIC.has(url.pathname)) {
+  if (readPage && STATIC.has(url.pathname)) {
     const [file, contentType] = STATIC.get(url.pathname);
     sendFile(res, file, contentType);
     return;
