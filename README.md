@@ -6,6 +6,29 @@ CartWitness helps store developers reproduce that moment and check whether their
 
 [Try the live demo](https://hackathon.creativegrace.tech/fireworks/) · [Check a receipt](https://hackathon.creativegrace.tech/fireworks/check.html) · [Try the print shop](https://hackathon.creativegrace.tech/fireworks/prints)
 
+## Turn a complaint into a test
+
+Try the [complaint investigator](https://hackathon.creativegrace.tech/fireworks/investigate.html). Example: “I picked medium and tapped Add right away. My cart showed XS.”
+
+The local planner turns one short fictional complaint into a strict plan: shop, choice, timing, hypothesis and advice. Your browser then runs the steps against both versions of the demo shop. The executed test is fixed CartWitness browser code generated from that validated plan, not arbitrary AI code. It compares the outgoing request with the cart receipt. No live merchant is visited.
+
+After a run, download `cartwitness-complaint.spec.ts`, save it in `tests/`, then run:
+
+```sh
+npx playwright test tests/cartwitness-complaint.spec.ts
+CARTWITNESS_MODE=bug npx playwright test tests/cartwitness-complaint.spec.ts
+```
+
+The first run uses the fixed shop. The second forces the buggy shop, so a targeted case shows the regression. Only the demo shirt and print shops, listed choices and timings are supported: no arbitrary URLs, selectors, steps or commands.
+
+Plans have three separate sources:
+
+- **Recorded examples:** used only when supplied in `nexus-examples.json` and the trimmed complaint matches exactly. The confirmed recording used **1 model call**, **4 fictional inputs**, produced **3 usable shirt plans**, and abstained with `null` on Clay A3. That print example uses local rules, not Nexus. The model was `deepseek-v4p1-flash-1214-ultrafast`; the provider reported **1870 total tokens**. There were no retries, and the token count is not a cost claim.
+- **Local rules:** free offline extraction for clear shirt and print complaints. Unsupported, ambiguous or private-looking input is rejected instead of being sent to an unrelated test.
+- **Live inference:** a local developer opt-in only. The server environment must explicitly have `CARTWITNESS_LIVE=1` and `NEXUS_API_KEY`, and the request must be direct loopback same-origin traffic without forwarding headers. Production proxy traffic cannot enable paid requests. Keys belong only in the server environment; never paste keys or personal data into the form. Live use may incur provider charges. A `null` live result means unsupported, never a match. AI suggests the plan; it does not decide the result. The browser evidence decides.
+
+To regenerate recordings locally, export `NEXUS_API_KEY` in the server shell, then run `node tools/record-plans.mjs > /tmp/cartwitness-plans.json`. Review that new file before choosing to use it; do not overwrite the confirmed `nexus-examples.json`. A provider charge may apply.
+
 ## Proof beyond our demo
 
 **Both buttons worked on their own.** We ran the original JavaScript from [Bold Commerce's checkout extension](https://github.com/bold-commerce/adobe-commerce-bold-checkout-payment-booster/pull/167) in **40 interactions for one historical bug**: 20 per revision, covering two isolated controls plus both mixed initialization orders, both clicked buttons and sequential or overlapping initialization at two widths.
@@ -56,4 +79,4 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173/). The main test suite covers both s
 
 [Shopify Dawn #3495](https://github.com/Shopify/dawn/pull/3495) and [Vaishnavi Enterprise #2](https://github.com/NityanandMishra/Vaishnavi-enterprise/pull/2) describe similar bugs. These demos were built independently, without copying code or testing either store.
 
-I used OpenCode with Fireworks Nexus Auto (open weights only) to build the shops, checker and tests. One fix was teaching the helper to reject redirects and server errors even when the response looked like a valid receipt. I used Devin to build the Bold Commerce replay, and Codex and Devin for planning, coordination, review, styling, documentation and release.
+I used OpenCode with Fireworks Nexus Auto (open weights only) to build the shops, checker and tests. One fix was teaching the helper to reject redirects and server errors even when the response looked like a valid receipt. I used Devin to build the Bold Commerce replay and Devin SWE-2.1 to build the complaint-to-test planner. Codex and Devin helped with planning, coordination, review, styling, documentation and release.

@@ -1,0 +1,50 @@
+{
+  "recordedAt": "2026-12-21T02:01:37.627Z",
+  "provider": "Fireworks Nexus Auto",
+  "routing": "fireworks",
+  "tokens": 1870,
+  "examples": [
+    {
+      "complaint": "I picked medium and tapped Add right away. My cart showed XS.",
+      "plan": {
+        "shop": "shirt",
+        "choice": "M",
+        "timing": "pending",
+        "hypothesis": "Adding immediately after selecting M may submit default XS before size lookup completes.",
+        "advice": "Disable Add until the selected size resolves, or send the selected size with the add request."
+      },
+      "source": "recorded",
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "complaint": "I chose Clay A3 but got Clay A4.",
+      "plan": null,
+      "source": "recorded",
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "complaint": "I chose large, waited for the size lookup, then added it.",
+      "plan": {
+        "shop": "shirt",
+        "choice": "L",
+        "timing": "settled",
+        "hypothesis": "Waiting for size lookup before Add may keep L through the cart update.",
+        "advice": "Keep the selected size in the add request and verify the cart line uses the resolved size."
+      },
+      "source": "recorded",
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    {
+      "complaint": "I switched to a large shirt on a slow connection. I tapped Add while it was loading and got extra small.",
+      "plan": {
+        "shop": "shirt",
+        "choice": "L",
+        "timing": "pending",
+        "hypothesis": "Tapping Add during a slow size lookup may submit default XS instead of L.",
+        "advice": "Block Add until lookup completes or send the selected L with the add request."
+      },
+      "source": "recorded",
+      "model": "deepseek-v4p1-flash-1214-ultrafast"
+    }
+  ]
+}

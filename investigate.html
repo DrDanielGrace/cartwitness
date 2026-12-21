@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CartWitness — Test a complaint</title>
+    <meta name="description" content="Turn a fictional or anonymised cart complaint into a transparent browser test with before-and-after evidence." />
+    <meta name="theme-color" content="#11151D" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="stylesheet" href="./investigate.css" />
+  </head>
+  <body class="inv">
+    <a class="inv-skip" href="#investigate-main">Skip to the complaint lab</a>
+    <div class="inv-page">
+      <header class="inv-top">
+        <a class="inv-back" href="./console.html">&#8592; Back to console</a>
+        <div class="inv-brand" aria-label="CartWitness complaint lab">
+          <span class="inv-logo" aria-hidden="true">CW</span>
+          <div>
+            <strong>CARTWITNESS</strong>
+            <span>Complaint evidence lab</span>
+          </div>
+        </div>
+        <p class="inv-top-note">Demo shops &middot; no real orders</p>
+      </header>
+
+      <main class="inv-main" id="investigate-main">
+        <section class="inv-hero" aria-labelledby="page-title">
+          <div>
+            <p class="inv-eyebrow">Complaint lab &middot; evidence before claims</p>
+            <h1 id="page-title">From complaint to <span>browser test.</span></h1>
+            <p class="inv-lede">
+              Paste a short cart complaint, review the test plan, then watch the same case run in a
+              real browser demo before and after the fix.
+            </p>
+          </div>
+          <aside class="inv-privacy" aria-labelledby="privacy-title">
+            <span id="privacy-title">Privacy</span>
+            <p>
+              <strong>Use fictional or anonymised complaints only.</strong> Sent only when you press
+              Investigate; downloads exclude it.
+            </p>
+          </aside>
+        </section>
+
+        <div class="inv-workbench">
+          <section class="inv-intake" aria-labelledby="intake-title">
+            <div class="inv-panel-head">
+              <span class="inv-index" aria-hidden="true">01</span>
+              <div>
+                <h2 id="intake-title">Complaint</h2>
+                <p>Plan first. Nothing is sent while you type or choose a preset.</p>
+              </div>
+            </div>
+
+            <form id="complaint-form" class="inv-form" novalidate>
+              <div>
+                <div class="inv-label-row">
+                  <label for="complaint">Customer complaint</label>
+                  <span id="complaint-count">0/320</span>
+                </div>
+                <textarea
+                  id="complaint"
+                  name="complaint"
+                  rows="3"
+                  maxlength="320"
+                  required
+                  aria-describedby="complaint-help complaint-count"
+                ></textarea>
+                <p id="complaint-help" class="inv-help">
+                  Use fictional or anonymised complaints only. Maximum 320 characters.
+                </p>
+              </div>
+
+              <div class="inv-actions">
+                <button id="investigate" class="inv-primary" type="submit">Investigate complaint</button>
+                <p id="live-note" class="inv-live-note">Checking whether live planning is enabled&hellip;</p>
+              </div>
+
+              <div class="inv-presets" aria-labelledby="presets-title">
+                <div class="inv-presets-head">
+                  <h3 id="presets-title">Preset examples</h3>
+                  <span id="examples-status" role="status">Loading examples&hellip;</span>
+                </div>
+                <div id="preset-list" class="inv-preset-list"></div>
+              </div>
+            </form>
+          </section>
+
+          <section class="inv-lab" aria-labelledby="lab-title">
+            <div class="inv-panel-head inv-panel-head--light">
+              <span class="inv-index" aria-hidden="true">02</span>
+              <div>
+                <h2 id="lab-title">Browser witness</h2>
+                <p>The test plan suggests. The browser measurement decides.</p>
+              </div>
+            </div>
+
+            <div class="inv-plan-card" aria-labelledby="hypothesis-label">
+              <div class="inv-plan-meta">
+                <span id="plan-source" class="inv-chip" data-outcome="idle">WAITING FOR PLAN</span>
+                <span id="plan-model"></span>
+              </div>
+              <span id="hypothesis-label" class="inv-k">Selected hypothesis</span>
+              <p id="plan-hypothesis">Submit a complaint to receive a test plan.</p>
+              <p id="plan-parameters" class="inv-plan-parameters">No shop, choice or timing selected yet.</p>
+            </div>
+
+            <div class="inv-frame-wrap" hidden>
+              <iframe id="case-shop" title="Live demo shop"></iframe>
+            </div>
+
+            <div class="inv-progress" aria-labelledby="progress-title">
+              <div class="inv-progress-head">
+                <h3 id="progress-title">Run progress</h3>
+                <span>live browser steps</span>
+              </div>
+              <ol id="case-progress" aria-live="polite">
+                <li>Waiting for a complaint investigation.</li>
+              </ol>
+            </div>
+          </section>
+        </div>
+
+        <section id="case-result" class="inv-results" data-state="idle" aria-labelledby="result-title">
+          <div class="inv-results-top">
+            <div class="inv-panel-head inv-panel-head--receipt">
+              <span class="inv-index" aria-hidden="true">03</span>
+              <div>
+                <h2 id="result-title">Measured evidence</h2>
+                <p>Unknown or incomplete evidence is never counted as a pass.</p>
+              </div>
+            </div>
+            <span id="result-verdict" class="inv-chip inv-chip--large" data-outcome="idle">IDLE</span>
+          </div>
+
+          <p id="result-summary" class="inv-result-summary" aria-live="polite">
+            No case has run yet. Submit a complaint to compare the planner&rsquo;s hypothesis with
+            measured browser evidence.
+          </p>
+
+          <div class="inv-hypothesis-check">
+            <span>Hypothesis under test</span>
+            <p id="result-hypothesis">No hypothesis selected yet.</p>
+          </div>
+
+          <div id="evidence-grid" class="inv-run-grid" hidden>
+            <article id="before-run" class="inv-run-card" data-outcome="idle" aria-labelledby="before-run-title">
+              <header>
+                <div>
+                  <span>Before</span>
+                  <h3 id="before-run-title">Reported behaviour</h3>
+                </div>
+                <span class="inv-chip" data-field="outcome" data-outcome="idle">WAITING</span>
+              </header>
+              <dl>
+                <div><dt>Choice</dt><dd data-field="choice">&mdash;</dd></div>
+                <div><dt>Sent ID</dt><dd data-field="sent">&mdash;</dd></div>
+                <div><dt>Received</dt><dd data-field="received">&mdash;</dd></div>
+                <div><dt>Received ID</dt><dd data-field="receivedId">&mdash;</dd></div>
+                <div><dt>HTTP</dt><dd data-field="status">&mdash;</dd></div>
+              </dl>
+              <p data-field="explanation">Waiting for measurement.</p>
+            </article>
+
+            <article id="after-run" class="inv-run-card" data-outcome="idle" aria-labelledby="after-run-title">
+              <header>
+                <div>
+                  <span>After</span>
+                  <h3 id="after-run-title">Fixed or control behaviour</h3>
+                </div>
+                <span class="inv-chip" data-field="outcome" data-outcome="idle">WAITING</span>
+              </header>
+              <dl>
+                <div><dt>Choice</dt><dd data-field="choice">&mdash;</dd></div>
+                <div><dt>Sent ID</dt><dd data-field="sent">&mdash;</dd></div>
+                <div><dt>Received</dt><dd data-field="received">&mdash;</dd></div>
+                <div><dt>Received ID</dt><dd data-field="receivedId">&mdash;</dd></div>
+                <div><dt>HTTP</dt><dd data-field="status">&mdash;</dd></div>
+              </dl>
+              <p data-field="explanation">Waiting for measurement.</p>
+            </article>
+          </div>
+
+          <aside id="advice-box" class="inv-advice" hidden>
+            <span>Planner suggestion &middot; not applied in this run</span>
+            <p id="advice-text"></p>
+          </aside>
+
+          <div class="inv-export-panel" aria-labelledby="export-title">
+            <div>
+              <h3 id="export-title">Take the proof</h3>
+              <p>
+                Exports are enabled only for the current plan and completed browser run. Complaint
+                text is excluded.
+              </p>
+              <p id="stale-note" class="inv-stale" hidden>
+                The complaint changed after this run. Exports are disabled until you investigate again.
+              </p>
+              <p id="export-note" class="inv-export-note" role="status"></p>
+            </div>
+            <div class="inv-export-actions">
+              <button id="export-evidence" class="inv-secondary" type="button" disabled>
+                Download evidence JSON
+              </button>
+              <button id="export-test" class="inv-secondary inv-secondary--gold" type="button" disabled>
+                Download Playwright test
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="./investigate.js"></script>
+  </body>
+</html>

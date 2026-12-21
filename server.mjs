@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getExamples, isLiveAllowed, planComplaint, PlannerError } from './planner.mjs';
 
 const HOST = '127.0.0.1';
 const PORT = 4173;
@@ -38,6 +39,11 @@ const STATIC = new Map([
   ['/check.html', ['check.html', 'text/html; charset=utf-8']],
   ['/check.js', ['dist/check.js', 'text/javascript; charset=utf-8']],
   ['/check.css', ['check.css', 'text/css; charset=utf-8']],
+  ['/investigate.html', ['investigate.html', 'text/html; charset=utf-8']],
+  ['/investigate.css', ['investigate.css', 'text/css; charset=utf-8']],
+  ['/investigate.js', ['dist/investigate.js', 'text/javascript; charset=utf-8']],
+  ['/case-runner.js', ['dist/case-runner.js', 'text/javascript; charset=utf-8']],
+  ['/case-export.js', ['dist/case-export.js', 'text/javascript; charset=utf-8']],
 ]);
 
 const SECURITY_HEADERS = {
@@ -129,6 +135,32 @@ const server = http.createServer((req, res) => {
   if (readPage && STATIC.has(url.pathname)) {
     const [file, contentType] = STATIC.get(url.pathname);
     sendFile(res, file, contentType);
+    return;
+  }
+
+  if (method === 'GET' && url.pathname === '/api/examples') {
+    getExamples({ live: isLiveAllowed(req) }).then(
+      (body) => sendJson(res, 200, body),
+      () => sendJson(res, 500, { error: 'examples unavailable' }),
+    );
+    return;
+  }
+
+  if (method === 'POST' && url.pathname === '/api/plan') {
+    readJsonBody(req, res, (body) => {
+      planComplaint(body && typeof body === 'object' ? body.complaint : undefined, {
+        live: isLiveAllowed(req, { requireOrigin: true }),
+      }).then(
+        (result) => sendJson(res, 200, result),
+        (error) => {
+          if (error instanceof PlannerError && Number.isInteger(error.status)) {
+            sendJson(res, error.status, { error: error.message });
+            return;
+          }
+          sendJson(res, 500, { error: 'planner unavailable' });
+        },
+      );
+    });
     return;
   }
 
