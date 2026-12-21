@@ -1011,7 +1011,8 @@ body.console {
 
   .sizes label,
   .add-btn,
-  .cw-btn {
+  .cw-btn,
+  .cw-realbug-links a {
     transition: none;
   }
 }
@@ -1480,6 +1481,184 @@ body.console {
   color: #434B5E;
 }
 
+.cw-realbug {
+  grid-column: 1 / -1;
+  margin-top: clamp(14px, 2vw, 22px);
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 7px 7px 0 var(--signal);
+}
+
+.cw-realbug summary {
+  position: relative;
+  display: block;
+  min-height: 44px;
+  padding: 9px 48px 9px 10px;
+  cursor: pointer;
+  line-height: 1.35;
+  list-style: none;
+}
+
+.cw-realbug summary::-webkit-details-marker {
+  display: none;
+}
+
+.cw-realbug summary:focus-visible {
+  outline: 3px solid var(--acid);
+  outline-offset: 3px;
+}
+
+.cw-realbug-label {
+  display: inline-block;
+  margin: 1px 8px 1px 0;
+  padding: 6px 8px;
+  background: var(--acid);
+  color: var(--ink);
+  font: 800 9px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.cw-realbug-hook {
+  display: inline;
+  font-size: 13px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.cw-realbug-nowrap {
+  white-space: nowrap;
+}
+
+.cw-realbug-toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  border: 1px solid rgba(242, 239, 230, 0.5);
+}
+
+.cw-realbug-toggle::before,
+.cw-realbug-toggle::after {
+  content: "";
+  position: absolute;
+  background: var(--acid);
+}
+
+.cw-realbug-toggle::before {
+  top: 12px;
+  left: 7px;
+  width: 12px;
+  height: 2px;
+}
+
+.cw-realbug-toggle::after {
+  top: 7px;
+  left: 12px;
+  width: 2px;
+  height: 12px;
+}
+
+.cw-realbug[open] .cw-realbug-toggle::after {
+  opacity: 0;
+}
+
+.cw-realbug[open] summary {
+  border-bottom: 2px solid rgba(255, 212, 102, 0.68);
+}
+
+.cw-realbug-body {
+  display: grid;
+  gap: 10px;
+  padding: 13px 16px 15px;
+  background: #FCFAF7;
+  color: var(--ink);
+}
+
+.cw-realbug-body p {
+  margin: 0;
+  max-width: 108ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #434B5E;
+}
+
+.cw-realbug-body strong {
+  color: var(--ink);
+  font-family: var(--mono);
+}
+
+.cw-realbug-body .cw-realbug-scope {
+  font: 800 11px/1.5 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.cw-realbug-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 1px;
+}
+
+.cw-realbug-links a {
+  display: inline-block;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  background: var(--signal);
+  color: #FFFFFF;
+  box-shadow: 3px 3px 0 var(--ink);
+  font: 800 11px/1.35 var(--mono);
+  letter-spacing: 0.09em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.cw-realbug-links a:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.cw-realbug-links a:focus-visible {
+  outline: 3px solid var(--acid);
+  outline-offset: 2px;
+}
+
+.cw-realbug-links a + a {
+  background: var(--acid);
+  color: var(--ink);
+}
+
+.cw-realbug-links a + a span {
+  color: var(--signal);
+}
+
+.cw-realbug-ext {
+  display: inline-block;
+  margin-left: 4px;
+  text-decoration: none;
+}
+
+.cw-realbug-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .cw-break {
   display: flex;
   flex-wrap: wrap;
@@ -1545,6 +1724,43 @@ body.console {
 @media (max-width: 640px) {
   .cw-hero {
     padding: 20px 16px 24px;
+  }
+
+  .cw-realbug {
+    box-shadow: 5px 5px 0 var(--signal);
+  }
+
+  .cw-realbug summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26px;
+    column-gap: 10px;
+    row-gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .cw-realbug-label {
+    grid-column: 1;
+    justify-self: start;
+    margin: 0;
+  }
+
+  .cw-realbug-hook {
+    grid-column: 1;
+    display: block;
+  }
+
+  .cw-realbug-toggle {
+    position: relative;
+    top: auto;
+    right: auto;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .cw-realbug-body {
+    padding: 12px 12px 13px;
   }
 
   .cw-hero-title {

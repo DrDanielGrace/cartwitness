@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "npm run build && node server.mjs",
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && playwright test"
+    "test": "npm run build && playwright test",
+    "fetch:bold": "node tools/bold-sources.mjs",
+    "replay:bold": "npm run --silent build && node --experimental-default-type=module tools/replay-bold.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

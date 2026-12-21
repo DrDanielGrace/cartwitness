@@ -1,0 +1,1165 @@
+{
+  "recordedAt": "2026-12-21T01:48:20.007Z",
+  "chromium": "160.0.8195.19",
+  "revisions": {
+    "before": "3735f875a56f035de386988aa61983e7e918bb1d",
+    "after": "29bf488f141e7ec80a9f7b69dc226242e1aee771"
+  },
+  "checkerSha256": "86fd9229fc56dea98952e38761be6b2ada29348d09f0209037e5be8df853bcc8",
+  "adapterSha256": "731120b4846aef3a6305bd2f3cd567d6aa4a15bb9771422357c11864b9ec2e76",
+  "runnerSha256": "88a03d34a30c0ae02a3a5fe9c99bce19c9371af4dcdba66a11d4c90297a79cac",
+  "pinsSha256": "de883fba24d922a5b25771ebf47254e1518a781a871511a0f7b8e47e238dec1a",
+  "htmlSha256": "bcc664f3d9fd62af8233e9262498e7782bb2434471174251ca47cc6ceb817a60",
+  "upstreamSha256": {
+    "before": {
+      "add-product-to-cart-action.js": "0f0c8872fbd484f93e0f4561758b628de52d21923a7489f9e23987b951acf727",
+      "on-click-payment-order-callback.js": "2f944803f8fb8fc6d26fe4de97fa4d0c3c898eaedd73ae55d1dd77a6d0638e12",
+      "spi.js": "f5d8f8c966a0546c65c12ce1e3b73d2cf40b17412e124f23f43739a4c38fa822",
+      "express-pay-storefront.js": "3ad750687c975ff33967f4d9a871c27c42421d79e79f9e1b0a5eb58dd9793b91"
+    },
+    "after": {
+      "add-product-to-cart-action.js": "0f0c8872fbd484f93e0f4561758b628de52d21923a7489f9e23987b951acf727",
+      "on-click-payment-order-callback.js": "2f944803f8fb8fc6d26fe4de97fa4d0c3c898eaedd73ae55d1dd77a6d0638e12",
+      "spi.js": "cddbeb191a8266eb0c901cac0e16bd96690f6843a2cdf23090f0f31ea7143641",
+      "express-pay-storefront.js": "974a64da87c1d476ed61923523595a0f2db045b51d9fdc27eed448a64de4642b"
+    }
+  },
+  "catalogue": {
+    "101": "Medium",
+    "202": "Extra small"
+  },
+  "runs": [
+    {
+      "version": "before",
+      "width": 1440,
+      "mount": [
+        "product-details"
+      ],
+      "concurrent": false,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "after",
+      "width": 1440,
+      "mount": [
+        "product-details"
+      ],
+      "concurrent": false,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "before",
+      "width": 1440,
+      "mount": [
+        "mini-cart"
+      ],
+      "concurrent": false,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "after",
+      "width": 1440,
+      "mount": [
+        "mini-cart"
+      ],
+      "concurrent": false,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "before",
+      "width": 1440,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": false,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "after",
+      "width": 1440,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": false,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "before",
+      "width": 1440,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": false,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "mismatch",
+        "receipt": "mismatch",
+        "overall": "mismatch"
+      },
+      "outcome": "mismatch"
+    },
+    {
+      "version": "after",
+      "width": 1440,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": false,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "before",
+      "width": 1440,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": false,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "after",
+      "width": 1440,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": false,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "before",
+      "width": 1440,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": false,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "missing-add"
+    },
+    {
+      "version": "after",
+      "width": 1440,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": false,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "before",
+      "width": 1440,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": true,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "after",
+      "width": 1440,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": true,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "before",
+      "width": 1440,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": true,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "mismatch",
+        "receipt": "mismatch",
+        "overall": "mismatch"
+      },
+      "outcome": "mismatch"
+    },
+    {
+      "version": "after",
+      "width": 1440,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": true,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "before",
+      "width": 1440,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": true,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "after",
+      "width": 1440,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": true,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "before",
+      "width": 1440,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": true,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "missing-add"
+    },
+    {
+      "version": "after",
+      "width": 1440,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": true,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "before",
+      "width": 390,
+      "mount": [
+        "product-details"
+      ],
+      "concurrent": false,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "after",
+      "width": 390,
+      "mount": [
+        "product-details"
+      ],
+      "concurrent": false,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "before",
+      "width": 390,
+      "mount": [
+        "mini-cart"
+      ],
+      "concurrent": false,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "after",
+      "width": 390,
+      "mount": [
+        "mini-cart"
+      ],
+      "concurrent": false,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "before",
+      "width": 390,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": false,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "after",
+      "width": 390,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": false,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "before",
+      "width": 390,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": false,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "mismatch",
+        "receipt": "mismatch",
+        "overall": "mismatch"
+      },
+      "outcome": "mismatch"
+    },
+    {
+      "version": "after",
+      "width": 390,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": false,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "before",
+      "width": 390,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": false,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "after",
+      "width": 390,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": false,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "before",
+      "width": 390,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": false,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "missing-add"
+    },
+    {
+      "version": "after",
+      "width": 390,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": false,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "before",
+      "width": 390,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": true,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "after",
+      "width": 390,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": true,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    },
+    {
+      "version": "before",
+      "width": 390,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": true,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "mismatch",
+        "receipt": "mismatch",
+        "overall": "mismatch"
+      },
+      "outcome": "mismatch"
+    },
+    {
+      "version": "after",
+      "width": 390,
+      "mount": [
+        "product-details",
+        "mini-cart"
+      ],
+      "concurrent": true,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "before",
+      "width": 390,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": true,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "after",
+      "width": 390,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": true,
+      "clicked": "mini-cart",
+      "choice": "Medium",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-mini-cart"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "unchanged"
+    },
+    {
+      "version": "before",
+      "width": 390,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": true,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "mini-cart",
+      "posts": [],
+      "cart": [
+        "101"
+      ],
+      "outcome": "missing-add"
+    },
+    {
+      "version": "after",
+      "width": 390,
+      "mount": [
+        "mini-cart",
+        "product-details"
+      ],
+      "concurrent": true,
+      "clicked": "product-details",
+      "choice": "Extra small",
+      "simulatedPayload": {
+        "containerId": "express-pay-buttons-product-details"
+      },
+      "routedTo": "product-details",
+      "posts": [
+        "202"
+      ],
+      "cart": [
+        "101",
+        "202"
+      ],
+      "form": {
+        "product": "202",
+        "source": "expresspay"
+      },
+      "httpStatus": 200,
+      "receipt": {
+        "variantId": "202",
+        "size": "Extra small"
+      },
+      "report": {
+        "request": "match",
+        "receipt": "match",
+        "overall": "match"
+      },
+      "outcome": "match"
+    }
+  ]
+}

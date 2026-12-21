@@ -1,10 +1,26 @@
 # CartWitness
 
-You pick a medium shirt, tap **Add to cart**, and get an extra small. The shop was still looking up the new size when you tapped. A test that waits for the page to finish loading would miss the bug.
+You pick a medium shirt, tap **Add to cart**, and get an extra small. The shop was still looking up the new size when you tapped. A test that waits for the size lookup would miss the timing bug.
 
 CartWitness helps store developers reproduce that moment and check whether their fix works.
 
 [Try the live demo](https://hackathon.creativegrace.tech/fireworks/) · [Check a receipt](https://hackathon.creativegrace.tech/fireworks/check.html) · [Try the print shop](https://hackathon.creativegrace.tech/fireworks/prints)
+
+## Proof beyond our demo
+
+**Both buttons worked on their own.** We ran the original JavaScript from [Bold Commerce's checkout extension](https://github.com/bold-commerce/adobe-commerce-bold-checkout-payment-booster/pull/167) in **40 interactions for one historical bug**: 20 per revision, covering two isolated controls plus both mixed initialization orders, both clicked buttons and sequential or overlapping initialization at two widths.
+
+- **Before:** In the reported product-first order, clicking the mini-cart added the extra-small shirt four times. Reversing the order made the product button fail to add four times—an extra sign of the same mechanism, not a second reported bug. The other 12 pre-fix controls were correct.
+- **After:** All 20 interactions behaved as intended: 10 matching adds and 10 verified unchanged mini-cart clicks.
+
+The extension code is real. The shop, cart and SDK are local stand-ins. The simulated SDK passes the clicked button's `containerId`, which is not a verified real SDK payload. No payment, order or live store was involved. The JSON records hashes of the upstream files and local harness. After [setting up the project](#run-locally), run:
+
+```sh
+npm run fetch:bold
+npm run --silent replay:bold
+```
+
+[See how we tested it](evidence/README.md) · [Inspect all 40 interactions for this one bug](evidence/bold-167.json)
 
 ## Try it in one click
 
@@ -25,7 +41,7 @@ For automated tests, use the [Playwright helper](tools/witness.ts) and [working 
 
 ## Run locally
 
-With Node.js 20 or newer, run these commands from the project folder:
+With Node.js 20.19 or newer, run these commands from the project folder:
 
 ```sh
 npm ci
@@ -34,10 +50,10 @@ npm test
 npm run dev
 ```
 
-Open [127.0.0.1:4173](http://127.0.0.1:4173/). The 28 tests cover both shops, the guided demo and cases where the evidence is incomplete or contradictory.
+Open [127.0.0.1:4173](http://127.0.0.1:4173/). The main test suite covers both shops, the guided demo and cases where the evidence is incomplete or contradictory. Those tests are separate from the 40 Bold replay interactions.
 
 ## Background
 
 [Shopify Dawn #3495](https://github.com/Shopify/dawn/pull/3495) and [Vaishnavi Enterprise #2](https://github.com/NityanandMishra/Vaishnavi-enterprise/pull/2) describe similar bugs. These demos were built independently, without copying code or testing either store.
 
-I used OpenCode with Fireworks Nexus Auto (open weights only) to build the shops, checker and tests. One fix was teaching the helper to reject redirects and server errors even when the response looked like a valid receipt. Codex and Devin helped with planning, coordination, review, styling, documentation and release.
+I used OpenCode with Fireworks Nexus Auto (open weights only) to build the shops, checker and tests. One fix was teaching the helper to reject redirects and server errors even when the response looked like a valid receipt. I used Devin to build the Bold Commerce replay, and Codex and Devin for planning, coordination, review, styling, documentation and release.

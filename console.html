@@ -186,6 +186,54 @@
             <span id="after-verdict" class="cw-chip" data-outcome="idle">WAITING</span>
           </article>
         </div>
+
+        <details class="cw-realbug">
+          <summary>
+            <span class="cw-realbug-label">Real bug replay</span>
+            <span class="cw-realbug-hook">
+              Both buttons worked alone. Together, the <span class="cw-realbug-nowrap">mini-cart</span> added the wrong item.
+            </span>
+            <span class="cw-realbug-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="cw-realbug-body">
+            <p>
+              You have a <strong>medium</strong> shirt in your cart. You&rsquo;re looking at an
+              <strong>extra small</strong>. You click the mini-cart to check out, not to add another shirt.
+            </p>
+            <p>
+              <strong>Before:</strong> The product button initialized first; the mini-cart click added
+              unwanted XS. Reverse the order, and the product click added nothing.
+              <br />
+              <strong>After:</strong> The vendor fix handled both initialization orders.
+            </p>
+            <p>
+              We ran Bold Commerce&rsquo;s original code before and after its fix, using a local cart
+              and simulated payment callbacks that supplied the clicked button ID. No real checkout
+              or order was involved.
+            </p>
+            <p class="cw-realbug-scope">
+              One historical bug &middot; 40 interactions &middot; 390px and 1440px
+            </p>
+            <div class="cw-realbug-links" role="group" aria-label="Real bug evidence sources">
+              <a
+                href="https://github.com/bold-commerce/adobe-commerce-bold-checkout-payment-booster/pull/167"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Bold Commerce PR #167
+                <span class="cw-realbug-ext" aria-hidden="true">&#8599;</span><span class="cw-realbug-sr"> (opens in a new tab)</span>
+              </a>
+              <a
+                href="https://github.com/DrDanielGrace/cartwitness/tree/main/evidence"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Inspect the evidence
+                <span class="cw-realbug-ext" aria-hidden="true">&#8599;</span><span class="cw-realbug-sr"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </details>
       </section>
 
       <div class="cw-break">

@@ -37,11 +37,11 @@ const normalize = (value: unknown): string | null => {
 const catalogueSize = (catalogue: Catalogue | null | undefined, variantId: string | null): string | null => {
   if (!catalogue || !variantId) return null;
   if (Array.isArray(catalogue)) {
-    const entry = catalogue.find((item) => {
+    const matches = catalogue.filter((item) => {
       const id = normalize(item?.id) ?? normalize(item?.variantId);
       return id === variantId;
     });
-    return normalize(entry?.size);
+    return matches.length === 1 ? normalize(matches[0]?.size) : null;
   }
   const value = (catalogue as Readonly<Record<string, string | CatalogueEntry | null | undefined>>)[variantId];
   if (typeof value === "string") return normalize(value);
@@ -66,24 +66,42 @@ const combineOverall = (request: EvidenceOutcome, receipt: EvidenceOutcome): Evi
   return "inconclusive";
 };
 
+// A label alone cannot identify a variant when several IDs share it.
+function uniqueChoice(catalogue: Catalogue | null | undefined, choice: string | null): boolean {
+  if (!catalogue || !choice) return false;
+  if (Array.isArray(catalogue)) {
+    return catalogue.filter(entry => normalize(entry?.size) === choice).length === 1;
+  }
+  return Object.values(catalogue).filter(value =>
+    normalize(typeof value === 'string' ? value : value?.size) === choice
+  ).length === 1;
+}
+
 export function compare(input: CartEvidenceInput): EvidenceReport {
   const visibleSize = normalize(input.visibleSelectedSize);
   const outgoingVariantId = normalize(input.observedOutgoingVariantId);
   const expectedCatalogueSize = catalogueSize(input.catalogue, outgoingVariantId);
 
-  const request = compareValues(expectedCatalogueSize, visibleSize);
+  const unique = uniqueChoice(input.catalogue, visibleSize);
+  const checkLabel = (label: string | null): EvidenceOutcome => {
+    const result = compareValues(label, visibleSize);
+    return result === 'match' && !unique ? 'inconclusive' : result;
+  };
+  const request = checkLabel(expectedCatalogueSize);
 
   const returnedVariantId = normalize(input.returnedCartItem?.variantId);
   const returnedSize = normalize(input.returnedCartItem?.size);
   const returnedCatalogueSize = catalogueSize(input.catalogue, returnedVariantId);
   const receipt = combineReceipt(
-    compareValues(returnedSize, visibleSize),
-    compareValues(returnedCatalogueSize, visibleSize),
+    checkLabel(returnedSize),
+    checkLabel(returnedCatalogueSize),
   );
 
   return {
     request,
     receipt,
-    overall: combineOverall(request, receipt),
+    overall: outgoingVariantId && returnedVariantId && outgoingVariantId !== returnedVariantId
+      ? 'mismatch'
+      : combineOverall(request, receipt),
   };
 }

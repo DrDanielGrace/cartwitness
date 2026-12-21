@@ -114,3 +114,29 @@ test('checker: missing visible selection is inconclusive and never passes', () =
   });
   expect(report.overall).not.toBe('match');
 });
+
+test('checker: a shared size cannot prove which colour was selected', () => {
+  const input = {
+    visibleSelectedSize: 'Medium',
+    catalogue: { red: 'Medium', blue: 'Medium' },
+    observedOutgoingVariantId: 'red',
+    returnedCartItem: { variantId: 'red', size: 'Medium' },
+  };
+  expect(compare(input)).toEqual({ request: 'inconclusive', receipt: 'inconclusive', overall: 'inconclusive' });
+});
+
+test('checker: an ID swap fails even when the sizes agree', () => {
+  expect(compare({
+    visibleSelectedSize: 'Medium',
+    catalogue: [{ id: 'red', size: 'Medium' }, { variantId: 'blue', size: 'Medium' }],
+    observedOutgoingVariantId: 'red',
+    returnedCartItem: { variantId: 'blue', size: 'Medium' },
+  })).toEqual({ request: 'inconclusive', receipt: 'inconclusive', overall: 'mismatch' });
+});
+
+test('checker: a duplicate ID with conflicting labels cannot pass', () => {
+  expect(compare({
+    ...happyEvidence,
+    catalogue: [{ id: 'variant-m', size: 'M' }, { id: 'variant-m', size: 'S' }],
+  }).overall).toBe('inconclusive');
+});
