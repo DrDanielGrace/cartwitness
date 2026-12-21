@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CartWitness — Check your own shop</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./check.css" />
+  </head>
+  <body class="chk">
+    <div class="chk-wrap">
+      <header class="chk-top">
+        <a class="chk-back" href="./">&#8592; Back to CartWitness</a>
+        <span class="chk-brand">CartWitness check</span>
+      </header>
+
+      <main class="chk-main">
+        <section class="chk-copy" aria-labelledby="check-title">
+          <p class="chk-eyebrow">Simulated checkout &middot; No real orders</p>
+          <h1 id="check-title">Check your own shop</h1>
+          <p class="chk-lede">
+            Enter what the shopper chose and what the cart actually sent and returned. CartWitness
+            builds the catalogue only from the IDs you enter and compares the evidence in your
+            browser. Nothing is sent anywhere.
+          </p>
+
+          <form id="check-form" class="chk-form" novalidate>
+            <div class="chk-grid">
+              <div class="chk-field">
+                <label for="choice">Chosen option</label>
+                <input
+                  id="choice"
+                  name="choice"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="e.g. 900 mm Pearl White"
+                />
+              </div>
+              <div class="chk-field">
+                <label for="expected">Product ID for the chosen option</label>
+                <input
+                  id="expected"
+                  name="expected"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="e.g. pw-900"
+                />
+              </div>
+              <div class="chk-field">
+                <label for="sent">Product ID sent to the cart</label>
+                <input
+                  id="sent"
+                  name="sent"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="e.g. pw-1200"
+                />
+              </div>
+              <div class="chk-field">
+                <label for="received">Product ID returned in the cart receipt</label>
+                <input
+                  id="received"
+                  name="received"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="e.g. pw-1200"
+                />
+              </div>
+              <div class="chk-field chk-field--wide">
+                <label for="label">Option name returned in the cart receipt</label>
+                <input
+                  id="label"
+                  name="label"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="e.g. 1200 mm Pearl White"
+                />
+              </div>
+            </div>
+
+            <fieldset class="chk-alt">
+              <legend>Alternate stocked item (optional)</legend>
+              <p class="chk-hint">
+                Fill both fields if the shop stocks a second item that could appear in the cart.
+              </p>
+              <div class="chk-grid">
+                <div class="chk-field">
+                  <label for="alt-id">Other stocked product ID (optional)</label>
+                  <input
+                    id="alt-id"
+                    name="alt-id"
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="e.g. pw-1200"
+                  />
+                </div>
+                <div class="chk-field">
+                  <label for="alt-label">Other stocked option name (optional)</label>
+                  <input
+                    id="alt-label"
+                    name="alt-label"
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="e.g. 1200 mm Pearl White"
+                  />
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="chk-actions">
+              <button id="check" class="chk-cta" type="submit">Check the receipt</button>
+              <button id="load-sample" class="chk-sample" type="button">
+                Load reconstructed example
+              </button>
+            </div>
+          </form>
+
+          <p class="chk-sample-note">
+            <strong>Reconstructed example only.</strong> The example button uses illustrative IDs
+            for the historical report of choosing 900 mm Pearl White while 1200 mm Pearl White
+            reached the cart. It is not original data and not a store audit. Source:
+            <a
+              href="https://github.com/NityanandMishra/Vaishnavi-enterprise/pull/2"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Vaishnavi-enterprise PR #2</a
+            >.
+          </p>
+          <p class="chk-history">
+            Related historical report:
+            <a
+              href="https://github.com/Shopify/dawn/pull/3495"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Shopify Dawn PR #3495</a
+            >
+            describes a wrong cart after rapid option switching. This page does not test Shopify
+            and makes no claim about Shopify stores.
+          </p>
+        </section>
+
+        <aside class="chk-receipt" aria-labelledby="receipt-title">
+          <div class="chk-receipt-top">
+            <h2 id="receipt-title">Check receipt</h2>
+            <span>Local only</span>
+          </div>
+
+          <dl class="chk-receipt-fields">
+            <div><dt>Chosen</dt><dd id="panel-choice">&mdash;</dd></div>
+            <div><dt>Expected ID</dt><dd id="panel-expected">&mdash;</dd></div>
+            <div><dt>Sent ID</dt><dd id="panel-sent">&mdash;</dd></div>
+            <div><dt>Returned ID</dt><dd id="panel-received">&mdash;</dd></div>
+            <div><dt>Returned option</dt><dd id="panel-label">&mdash;</dd></div>
+          </dl>
+
+          <div class="chk-verdicts">
+            <div>
+              <span>Request</span>
+              <span id="panel-request" class="chk-chip" data-outcome="idle">IDLE</span>
+            </div>
+            <div>
+              <span>Receipt</span>
+              <span id="panel-receipt" class="chk-chip" data-outcome="idle">IDLE</span>
+            </div>
+            <div>
+              <span>Overall</span>
+              <span id="panel-overall" class="chk-chip chk-chip--lg" data-outcome="idle">IDLE</span>
+            </div>
+          </div>
+
+          <div
+            id="result"
+            class="chk-result"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            data-outcome="idle"
+          >
+            <p class="chk-result-head" id="result-head">Nothing checked yet.</p>
+            <p class="chk-result-detail" id="result-detail">
+              Enter the details from your cart test, then press Check. No values are assumed.
+            </p>
+          </div>
+        </aside>
+      </main>
+
+      <section class="chk-dev" aria-labelledby="dev-title">
+        <h2 id="dev-title">Developer notes</h2>
+        <ul>
+          <li>
+            The catalogue is built only from the expected ID mapped to the chosen option, plus the
+            optional alternate ID and label. Unknown IDs, missing fields, and duplicate IDs or
+            labels never pass.
+          </li>
+          <li>
+            Verdicts come from <code>compare()</code> in <code>src/checker.ts</code>. Nothing is
+            sent over the network and nothing is stored in the browser.
+          </li>
+          <li>
+            For automated local tests, use <code>witnessCart()</code> in
+            <code>tools/witness.ts</code>; see the working example in
+            <code>tests/adoption.spec.ts</code>.
+          </li>
+        </ul>
+      </section>
+
+      <footer class="chk-foot">
+        <a href="./">&#8592; Back to CartWitness console</a>
+      </footer>
+    </div>
+    <script type="module" src="./check.js"></script>
+  </body>
+</html>

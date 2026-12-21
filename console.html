@@ -17,20 +17,171 @@
             <span>Cart integrity, witnessed.</span>
           </div>
         </div>
-        <div class="cw-top-meta" aria-label="Environment">
-          <span>Local fixture</span>
-          <span>127.0.0.1:4173</span>
-          <span>No live store</span>
-          <a class="cw-top-link" href="/prints">Print shop fixture &#8594;</a>
-        </div>
+        <nav class="cw-top-nav" aria-label="Sections">
+          <a href="#lab">Manual test</a>
+          <a href="./prints">Print shop</a>
+        </nav>
       </header>
 
-      <main class="cw-grid">
+      <section class="cw-hero" aria-labelledby="hero-title">
+        <div class="cw-hero-copy">
+          <p class="cw-hero-eyebrow">Simulated checkout &middot; No real orders</p>
+          <h1 class="cw-hero-title" id="hero-title">
+            You picked <span id="picked-size">M</span>. The cart got
+            <span id="cart-got-size">XS</span>.
+          </h1>
+          <p class="cw-hero-lede">
+            Pick a size and press Run. Watch a slow connection send the wrong size, then see the
+            same choice after the fix.
+          </p>
+
+          <div class="cw-hero-cta">
+            <fieldset class="cw-choice">
+              <legend>Your size</legend>
+              <label><input type="radio" name="demo-size" value="M" checked /> M</label>
+              <label><input type="radio" name="demo-size" value="L" /> L</label>
+            </fieldset>
+            <button id="run-demo" class="cw-run" type="button">Run live demo</button>
+          </div>
+
+          <p id="demo-progress" class="cw-hero-progress" role="status" aria-live="polite">
+            One click runs the whole check on the live example shop.
+          </p>
+          <p id="demo-result" class="cw-hero-result" data-outcome="idle">
+            Nothing recorded yet. Results appear after a live run.
+          </p>
+          <a id="check-own" class="cw-hero-next" href="./check.html" title="Check your own shop">
+            Check your own shop &#8594;
+          </a>
+        </div>
+
+        <figure class="cw-hero-art" aria-hidden="true">
+          <svg class="cw-art-svg" viewBox="0 0 340 290">
+            <g>
+              <path
+                class="ill-paper"
+                d="M10 18 H140 V250 L127 262 114 250 101 262 88 250 75 262 62 250 49 262 36 250 23 262 10 250 Z"
+              />
+              <circle class="ill-hole" cx="75" cy="34" r="5" />
+              <text class="ill-t" x="75" y="56" text-anchor="middle">ORDER N&#186; 001</text>
+              <line class="ill-rule" x1="22" y1="66" x2="128" y2="66" />
+              <text class="ill-k" x="22" y="88">PICKED SIZE</text>
+              <text class="ill-big" x="22" y="114" data-ill-picked>M</text>
+              <text class="ill-k" x="22" y="142">CART GOT</text>
+              <text class="ill-big ill-big--bad" x="22" y="168">XS</text>
+              <line class="ill-strike" x1="18" y1="160" x2="54" y2="160" />
+              <g class="ill-barcode">
+                <rect class="ill-bar" x="24" y="186" width="3" height="22" />
+                <rect class="ill-bar" x="30" y="186" width="2" height="22" />
+                <rect class="ill-bar" x="35" y="186" width="4" height="22" />
+                <rect class="ill-bar" x="42" y="186" width="2" height="22" />
+                <rect class="ill-bar" x="47" y="186" width="3" height="22" />
+                <rect class="ill-bar" x="53" y="186" width="5" height="22" />
+                <rect class="ill-bar" x="61" y="186" width="2" height="22" />
+                <rect class="ill-bar" x="66" y="186" width="3" height="22" />
+                <rect class="ill-bar" x="72" y="186" width="4" height="22" />
+                <rect class="ill-bar" x="79" y="186" width="2" height="22" />
+                <rect class="ill-bar" x="84" y="186" width="3" height="22" />
+                <rect class="ill-bar" x="90" y="186" width="2" height="22" />
+                <rect class="ill-bar" x="96" y="186" width="4" height="22" />
+                <rect class="ill-bar" x="103" y="186" width="2" height="22" />
+                <rect class="ill-bar" x="108" y="186" width="3" height="22" />
+              </g>
+              <text class="ill-tiny" x="75" y="242" text-anchor="middle">SLOW CONNECTION</text>
+              <circle class="ill-stain" cx="110" cy="206" r="13" />
+              <g class="ill-stamp ill-stamp--bad" transform="translate(100 70) rotate(-14)">
+                <rect x="-38" y="-15" width="76" height="30" rx="3" />
+                <text x="0" y="4" text-anchor="middle">SENT XS</text>
+              </g>
+            </g>
+            <line class="ill-dash" x1="170" y1="40" x2="170" y2="280" />
+            <circle class="ill-badge" cx="170" cy="150" r="17" />
+            <path class="ill-arrow" d="M161 150 H176 M170 143 L178 150 170 157" />
+            <g>
+              <path
+                class="ill-paper"
+                d="M200 26 H330 V258 L317 270 304 258 291 270 278 258 265 270 252 258 239 270 226 258 213 270 200 258 Z"
+              />
+              <circle class="ill-hole" cx="265" cy="42" r="5" />
+              <text class="ill-t" x="265" y="64" text-anchor="middle">ORDER N&#186; 001</text>
+              <line class="ill-rule" x1="212" y1="74" x2="318" y2="74" />
+              <text class="ill-k" x="212" y="96">PICKED SIZE</text>
+              <rect class="ill-mark ill-mark--good" x="206" y="104" width="34" height="30" />
+              <text class="ill-big" x="212" y="126" data-ill-picked>M</text>
+              <text class="ill-k" x="212" y="154">CART GOT</text>
+              <rect class="ill-mark ill-mark--good" x="206" y="158" width="34" height="30" />
+              <text class="ill-big" x="212" y="180" data-ill-fixed>M</text>
+              <g class="ill-barcode">
+                <rect class="ill-bar" x="214" y="198" width="3" height="22" />
+                <rect class="ill-bar" x="220" y="198" width="2" height="22" />
+                <rect class="ill-bar" x="225" y="198" width="4" height="22" />
+                <rect class="ill-bar" x="232" y="198" width="2" height="22" />
+                <rect class="ill-bar" x="237" y="198" width="3" height="22" />
+                <rect class="ill-bar" x="243" y="198" width="5" height="22" />
+                <rect class="ill-bar" x="251" y="198" width="2" height="22" />
+                <rect class="ill-bar" x="256" y="198" width="3" height="22" />
+                <rect class="ill-bar" x="262" y="198" width="4" height="22" />
+                <rect class="ill-bar" x="269" y="198" width="2" height="22" />
+                <rect class="ill-bar" x="274" y="198" width="3" height="22" />
+                <rect class="ill-bar" x="280" y="198" width="2" height="22" />
+                <rect class="ill-bar" x="286" y="198" width="4" height="22" />
+                <rect class="ill-bar" x="293" y="198" width="2" height="22" />
+                <rect class="ill-bar" x="298" y="198" width="3" height="22" />
+              </g>
+              <text class="ill-tiny" x="265" y="250" text-anchor="middle">ADD WAITED &middot; RIGHT SIZE</text>
+              <g class="ill-stamp ill-stamp--good" transform="translate(292 86) rotate(10)">
+                <rect x="-40" y="-15" width="80" height="30" rx="3" />
+                <text x="0" y="4" text-anchor="middle" data-ill-fixed-stamp>CART M</text>
+              </g>
+            </g>
+          </svg>
+        </figure>
+
+        <div class="cw-duo">
+          <article id="before" class="cw-panel" data-state="waiting" aria-labelledby="before-title">
+            <h2 id="before-title">Before the fix</h2>
+            <p id="before-status" class="cw-panel-status">Nothing recorded yet</p>
+            <ul class="cw-panel-lines">
+              <li><span>You picked</span> <b id="before-picked">&mdash;</b></li>
+              <li><span>Shop sent</span> <b id="before-sent">&mdash;</b></li>
+              <li><span>Cart got</span> <b id="before-got">&mdash;</b></li>
+            </ul>
+            <p id="before-why" class="cw-panel-why">
+              Run the demo to press Add on a slow connection and record a real receipt.
+            </p>
+            <span id="before-verdict" class="cw-chip" data-outcome="idle">WAITING</span>
+          </article>
+
+          <article id="after" class="cw-panel" data-state="waiting" aria-labelledby="after-title">
+            <h2 id="after-title">After the fix</h2>
+            <p id="after-status" class="cw-panel-status">Nothing recorded yet</p>
+            <ul class="cw-panel-lines">
+              <li><span>You picked</span> <b id="after-picked">&mdash;</b></li>
+              <li><span>Shop sent</span> <b id="after-sent">&mdash;</b></li>
+              <li><span>Cart got</span> <b id="after-got">&mdash;</b></li>
+            </ul>
+            <p id="after-why" class="cw-panel-why">
+              Run the demo to replay the same choice on the fixed shop.
+            </p>
+            <span id="after-verdict" class="cw-chip" data-outcome="idle">WAITING</span>
+          </article>
+        </div>
+      </section>
+
+      <div class="cw-break">
+        <span class="cw-break-tag">Manual test lab</span>
+        <p class="cw-break-copy">
+          The demo above runs itself. Below, drive the same shop by hand, step by step.
+        </p>
+        <a class="cw-break-link" href="#lab">Open manual test &#8594;</a>
+      </div>
+
+      <main class="cw-grid" id="lab" aria-label="Manual test lab">
         <section class="cw-left" aria-label="Storefront preview">
           <div class="cw-stage-bar">
             <div>
               <span class="cw-index" aria-hidden="true">01</span>
-              <span>Storefront · live iframe</span>
+              <span>Storefront &middot; live iframe</span>
             </div>
             <div class="cw-mode" role="group" aria-label="Shop build">
               <button type="button" data-mode="bug" aria-pressed="true">Buggy</button>
@@ -43,8 +194,8 @@
           </div>
 
           <p class="cw-stage-foot">
-            <span>Same shop logic · two builds</span>
-            <span id="mode-caption">LIVE SHOP · /?mode=bug</span>
+            <span>Same shop logic &middot; two builds</span>
+            <span id="mode-caption">LIVE SHOP &middot; /?mode=bug</span>
           </p>
         </section>
 
@@ -52,7 +203,7 @@
           <section class="cw-controls" aria-labelledby="controls-title">
             <div class="cw-section-head">
               <h2 id="controls-title">Witness controls</h2>
-              <span class="cw-step">Steps 01–04</span>
+              <span class="cw-step">Steps 01&ndash;04</span>
             </div>
             <ol class="cw-steps">
               <li><span><b>Arm</b> the variant hold.</span></li>
@@ -74,7 +225,7 @@
                 Clear &amp; start over
               </button>
             </div>
-            <p id="live-status" class="cw-live" role="status">Loading local shop…</p>
+            <p id="live-status" class="cw-live" role="status">Loading local shop&hellip;</p>
             <p id="run-notice" class="cw-notice"></p>
           </section>
 
@@ -87,19 +238,19 @@
             <div class="cw-fields">
               <div>
                 <span class="cw-k">Visible size at click</span>
-                <strong id="field-visible">—</strong>
+                <strong id="field-visible">&mdash;</strong>
               </div>
               <div>
                 <span class="cw-k">Expected variant</span>
-                <strong id="field-expected">—</strong>
+                <strong id="field-expected">&mdash;</strong>
               </div>
               <div>
-                <span class="cw-k">Shop-reported intent (sent)</span>
-                <strong id="field-sent">—</strong>
+                <span class="cw-k">Shop-reported intent (attempted)</span>
+                <strong id="field-sent">&mdash;</strong>
               </div>
               <div>
                 <span class="cw-k">Observed network receipt</span>
-                <strong id="field-returned">—</strong>
+                <strong id="field-returned">&mdash;</strong>
               </div>
             </div>
 
@@ -119,7 +270,7 @@
             </div>
 
             <p class="cw-receipt-note">
-              Verdicts come from <code>compare()</code> in src/checker.ts — never hand-set. The outgoing
+              Verdicts come from <code>compare()</code> in src/checker.ts &mdash; never hand-set. The outgoing
               ID is shop-reported intent; the returned item is the observed <code>/api/cart</code>
               response, and a failed transport stays unconfirmed.
             </p>

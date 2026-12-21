@@ -31,6 +31,9 @@ const STATIC = new Map([
   ['/prints.css', ['prints.css', 'text/css; charset=utf-8']],
   ['/prints.js', ['dist/prints.js', 'text/javascript; charset=utf-8']],
   ['/prints.html', ['prints.html', 'text/html; charset=utf-8']],
+  ['/check.html', ['check.html', 'text/html; charset=utf-8']],
+  ['/check.js', ['dist/check.js', 'text/javascript; charset=utf-8']],
+  ['/check.css', ['check.css', 'text/css; charset=utf-8']],
 ]);
 
 const SECURITY_HEADERS = {

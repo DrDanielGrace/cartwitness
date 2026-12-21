@@ -81,6 +81,31 @@ const verdictOverall = byId<HTMLSpanElement>('verdict-overall');
 const ledgerEl = byId<HTMLDivElement>('ledger');
 const jsonPreview = byId<HTMLPreElement>('json-preview');
 const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.cw-mode button[data-mode]'));
+const runDemoBtn = byId<HTMLButtonElement>('run-demo');
+const demoProgressEl = byId<HTMLParagraphElement>('demo-progress');
+const demoResultEl = byId<HTMLParagraphElement>('demo-result');
+const pickedSizeEl = byId<HTMLSpanElement>('picked-size');
+const cartGotSizeEl = byId<HTMLSpanElement>('cart-got-size');
+const beforePanel = byId<HTMLElement>('before');
+const beforeStatusEl = byId<HTMLParagraphElement>('before-status');
+const beforePickedEl = byId<HTMLElement>('before-picked');
+const beforeSentEl = byId<HTMLElement>('before-sent');
+const beforeGotEl = byId<HTMLElement>('before-got');
+const beforeWhyEl = byId<HTMLParagraphElement>('before-why');
+const beforeVerdictEl = byId<HTMLSpanElement>('before-verdict');
+const afterPanel = byId<HTMLElement>('after');
+const afterStatusEl = byId<HTMLParagraphElement>('after-status');
+const afterPickedEl = byId<HTMLElement>('after-picked');
+const afterSentEl = byId<HTMLElement>('after-sent');
+const afterGotEl = byId<HTMLElement>('after-got');
+const afterWhyEl = byId<HTMLParagraphElement>('after-why');
+const afterVerdictEl = byId<HTMLSpanElement>('after-verdict');
+const demoSizeInputs = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="demo-size"]'));
+const frameWrap = frameEl.parentElement;
+const heroEl = document.querySelector<HTMLElement>('.cw-hero');
+const illPickedLabels = Array.from(document.querySelectorAll<SVGTextElement>('[data-ill-picked]'));
+const illFixedLabels = Array.from(document.querySelectorAll<SVGTextElement>('[data-ill-fixed]'));
+const illFixedStamps = Array.from(document.querySelectorAll<SVGTextElement>('[data-ill-fixed-stamp]'));
 
 const catalogue: CataloguePayload = {
   variants: { XS: 'variant-xs', M: 'variant-m', L: 'variant-l' },
@@ -99,6 +124,8 @@ let runSeq = 0;
 let replaying = false;
 let replayToken = 0;
 let notice = '';
+let guidedRunning = false;
+let catalogueReady = false;
 
 const waiters: Array<() => void> = [];
 
@@ -197,14 +224,16 @@ function renderControls(): void {
     : holdArmed
       ? 'Hold armed — click to disarm'
       : 'Hold variant response';
-  releaseBtn.disabled = held.size === 0;
-  replayBtn.disabled = replaying || runs.bug === null;
+  holdToggle.disabled = guidedRunning;
+  releaseBtn.disabled = held.size === 0 || guidedRunning;
+  replayBtn.disabled = replaying || guidedRunning || runs.bug === null;
   replayBtn.textContent = replaying ? 'Replaying…' : 'Replay on fixed';
-  resetBtn.disabled = replaying;
-  exportBtn.disabled = replaying || (runs.bug === null && runs.fixed === null);
+  runDemoBtn.disabled = guidedRunning || replaying;
+  resetBtn.disabled = replaying || guidedRunning;
+  exportBtn.disabled = replaying || guidedRunning || (runs.bug === null && runs.fixed === null);
   const shownMode = state?.mode ?? requestedMode;
   for (const button of modeButtons) {
-    button.disabled = replaying;
+    button.disabled = replaying || guidedRunning;
     button.setAttribute('aria-pressed', String(button.dataset.mode === shownMode));
   }
 }
@@ -410,8 +439,8 @@ function onCartResponse(response: CartResponse | null, transport: TransportStatu
   notifyWaiters();
 }
 
-async function replayFixed(): Promise<void> {
-  if (replaying) {
+async function replayFixed(fromGuided = false): Promise<void> {
+  if (replaying || (guidedRunning && !fromGuided)) {
     return;
   }
   const size = runs.bug?.selectedSizeAtClick ?? state?.selectedSize ?? null;
@@ -480,6 +509,254 @@ async function replayFixed(): Promise<void> {
   }
 }
 
+type GuidedSide = 'before' | 'after';
+
+const guidedPanels = {
+  before: {
+    panel: beforePanel,
+    status: beforeStatusEl,
+    picked: beforePickedEl,
+    sent: beforeSentEl,
+    got: beforeGotEl,
+    why: beforeWhyEl,
+    verdict: beforeVerdictEl,
+  },
+  after: {
+    panel: afterPanel,
+    status: afterStatusEl,
+    picked: afterPickedEl,
+    sent: afterSentEl,
+    got: afterGotEl,
+    why: afterWhyEl,
+    verdict: afterVerdictEl,
+  },
+};
+
+function chosenDemoSize(): Size {
+  const checked = demoSizeInputs.find((input) => input.checked);
+  return checked && (checked.value === 'M' || checked.value === 'L') ? checked.value : 'M';
+}
+
+function renderIllustration(size: Size): void {
+  for (const label of illPickedLabels) {
+    label.textContent = size;
+  }
+  for (const label of illFixedLabels) {
+    label.textContent = size;
+  }
+  for (const stamp of illFixedStamps) {
+    stamp.textContent = `CART ${size}`;
+  }
+}
+
+function setPanelWaiting(side: GuidedSide, status: string, picked: Size, why: string): void {
+  const refs = guidedPanels[side];
+  refs.panel.dataset.state = 'waiting';
+  refs.status.textContent = status;
+  refs.picked.textContent = picked;
+  refs.sent.textContent = '—';
+  refs.got.textContent = '—';
+  refs.why.textContent = why;
+  refs.verdict.dataset.outcome = 'idle';
+  refs.verdict.textContent = 'WAITING';
+}
+
+function resetGuidedPanels(size: Size): void {
+  setPanelWaiting(
+    'before',
+    'Waiting for a live run…',
+    size,
+    'The demo will press Add while the size lookup is still held.',
+  );
+  setPanelWaiting(
+    'after',
+    'Waiting for the fixed replay…',
+    size,
+    'The demo will replay the same choice on the fixed shop.',
+  );
+  demoResultEl.dataset.outcome = 'idle';
+  demoResultEl.textContent = 'Waiting for both receipts.';
+}
+
+function renderGuidedPanel(side: GuidedSide, run: RunEvidence): void {
+  const refs = guidedPanels[side];
+  const picked = run.selectedSizeAtClick ?? 'no visible choice';
+  const returned = run.returnedCartItem;
+  const failed = run.cartTransport === 'failed' || !returned;
+  refs.panel.dataset.state = 'recorded';
+  refs.status.textContent =
+    run.cartTransport === 'failed'
+      ? `Recorded live · cart transport failed · ${run.id}`
+      : `Recorded live · ${run.id}`;
+  refs.picked.textContent = picked;
+  refs.sent.textContent = run.cartTransport === 'failed'
+    ? `attempted ${run.outgoingCartRequest.variantId} (unconfirmed)`
+    : run.outgoingCartRequest.variantId;
+  refs.got.textContent = returned
+    ? `${returned.size} · ${returned.variantId}`
+    : 'unconfirmed · no receipt';
+  setOutcome(refs.verdict, run.checker.overall);
+  if (failed) {
+    refs.why.textContent =
+      'The cart request could not be confirmed, so no conclusion is drawn from this receipt.';
+  } else if (run.checker.receipt === 'mismatch') {
+    refs.why.textContent = 'The shop was still updating your size when Add was pressed.';
+  } else if (run.checker.receipt === 'match') {
+    refs.why.textContent = 'Add waited for the selected size.';
+  } else {
+    refs.why.textContent = 'The receipt did not give a clear answer either way.';
+  }
+}
+
+function renderGuidedResult(bugRun: RunEvidence, fixedRun: RunEvidence | null): void {
+  if (!guidedRunning) {
+    return;
+  }
+  const bothConfirmed =
+    fixedRun !== null &&
+    bugRun.receiptStatus === 'confirmed' &&
+    fixedRun.receiptStatus === 'confirmed' &&
+    bugRun.cartTransport === 'ok' &&
+    fixedRun.cartTransport === 'ok' &&
+    bugRun.returnedCartItem !== null &&
+    fixedRun.returnedCartItem !== null;
+  const sameSelection =
+    bugRun.selectedSizeAtClick !== null &&
+    fixedRun !== null &&
+    fixedRun.selectedSizeAtClick === bugRun.selectedSizeAtClick;
+  const verified =
+    bothConfirmed &&
+    sameSelection &&
+    bugRun.checker.overall === 'mismatch' &&
+    fixedRun.checker.overall === 'match';
+
+  if (verified) {
+    demoResultEl.dataset.outcome = 'match';
+    demoResultEl.textContent = `Complete comparison, recorded live: you picked ${bugRun.selectedSizeAtClick}, the buggy shop sent ${bugRun.returnedCartItem!.size}; after the fix the same choice sent ${fixedRun!.returnedCartItem!.size}.`;
+    return;
+  }
+
+  const fixedConfirmedMismatch =
+    fixedRun !== null &&
+    fixedRun.receiptStatus === 'confirmed' &&
+    fixedRun.cartTransport === 'ok' &&
+    fixedRun.checker.overall === 'mismatch';
+  if (fixedConfirmedMismatch) {
+    demoResultEl.dataset.outcome = 'mismatch';
+    demoResultEl.textContent = `Fix failed: the same ${fixedRun!.selectedSizeAtClick ?? 'choice'} still mismatched after the fix. The fixed shop returned ${fixedRun!.returnedCartItem?.size ?? 'a different item'} instead of the chosen size.`;
+    return;
+  }
+
+  demoResultEl.dataset.outcome = 'inconclusive';
+  if (bothConfirmed && sameSelection && bugRun.checker.overall === 'match') {
+    demoResultEl.textContent =
+      'Not reproduced: the buggy shop matched the chosen size, so there is no mismatch to compare. Try again.';
+  } else if (bothConfirmed && bugRun.checker.overall === 'mismatch' && fixedRun?.checker.overall === 'match' && !sameSelection) {
+    demoResultEl.textContent =
+      'Incomplete: the two runs did not use the same choice, so no result is claimed. Try again.';
+  } else {
+    demoResultEl.textContent =
+      'Inconclusive: a cart receipt was not confirmed or could not be compared, so sent and received items are unverified. Try again.';
+  }
+}
+
+async function runGuidedDemo(): Promise<void> {
+  if (guidedRunning || replaying) {
+    return;
+  }
+  const size = chosenDemoSize();
+  guidedRunning = true;
+  runDemoBtn.disabled = true;
+  runDemoBtn.textContent = `Running ${size} demo…`;
+  for (const input of demoSizeInputs) {
+    input.disabled = true;
+  }
+  frameWrap?.classList.add('cw-locked');
+  frameWrap?.setAttribute('inert', '');
+  heroEl?.classList.add('cw-art-hidden');
+  renderIllustration(size);
+  resetGuidedPanels(size);
+  demoProgressEl.textContent = `Starting the ${size} demo on the live example shop…`;
+  try {
+    await waitUntil(() => catalogueReady);
+    demoProgressEl.textContent = 'Loaded the local catalogue. Resetting any earlier runs…';
+    runs = { bug: null, fixed: null };
+    currentRun = null;
+    loadShop('bug');
+    const token = replayToken;
+    await waitUntil(
+      () =>
+        token === replayToken &&
+        state?.mode === 'bug' &&
+        state.selectedSize === 'XS' &&
+        state.lookup === 'Ready' &&
+        state.addDisabled === false,
+    );
+    holdArmed = true;
+    renderLive();
+    demoProgressEl.textContent = `Slowing the connection: holding the ${size} size lookup…`;
+    sendCommand('select-size', { size });
+    await waitUntil(
+      () =>
+        token === replayToken &&
+        held.size > 0 &&
+        heldInfo?.size === size &&
+        state?.lookupPending === true,
+    );
+    demoProgressEl.textContent = `Pressing Add while ${size} is still being looked up…`;
+    sendCommand('click-add');
+    await waitUntil(() => token === replayToken && runs.bug !== null);
+    const bugRun = runs.bug;
+    if (!bugRun) {
+      throw new Error('The buggy shop did not record a run.');
+    }
+    renderGuidedPanel('before', bugRun);
+    cartGotSizeEl.textContent = bugRun.returnedCartItem ? bugRun.returnedCartItem.size : 'unknown';
+    demoProgressEl.textContent = `Recorded the buggy shop's answer for ${size}. Releasing the held lookup…`;
+    releaseAllHeld();
+    await waitUntil(
+      () =>
+        token === replayToken &&
+        held.size === 0 &&
+        state?.mode === 'bug' &&
+        state.lookup === 'Ready',
+    );
+    demoProgressEl.textContent = `Replaying the same ${size} choice on the fixed shop…`;
+    await replayFixed(true);
+    const fixedRun = runs.fixed;
+    if (fixedRun) {
+      renderGuidedPanel('after', fixedRun);
+    }
+    renderGuidedResult(bugRun, fixedRun);
+    const outcome = demoResultEl.dataset.outcome;
+    demoProgressEl.textContent =
+      outcome === 'match'
+        ? `Demo finished: the ${size} choice was checked on both builds.`
+        : outcome === 'mismatch'
+          ? `Demo finished: the fix did not match the ${size} choice.`
+          : 'Demo finished, but the comparison is incomplete. Try again.';
+  } catch (error) {
+    demoResultEl.dataset.outcome = 'inconclusive';
+    demoResultEl.textContent =
+      'Inconclusive: the demo stopped before both receipts were confirmed, so no result is claimed. Try again.';
+    demoProgressEl.textContent = `The demo stopped: ${
+      error instanceof Error ? error.message : 'unknown error'
+    } Controls restored — try again.`;
+  } finally {
+    guidedRunning = false;
+    holdArmed = false;
+    releaseAllHeld();
+    runDemoBtn.disabled = false;
+    runDemoBtn.textContent = 'Run live demo';
+    for (const input of demoSizeInputs) {
+      input.disabled = false;
+    }
+    frameWrap?.classList.remove('cw-locked');
+    frameWrap?.removeAttribute('inert');
+    renderAll();
+  }
+}
+
 function attachListeners(): void {
   window.addEventListener('message', (event: MessageEvent) => {
     if (event.origin !== window.location.origin || event.source !== frameEl.contentWindow) {
@@ -513,7 +790,7 @@ function attachListeners(): void {
   });
 
   holdToggle.addEventListener('click', () => {
-    if (replaying) {
+    if (replaying || guidedRunning) {
       return;
     }
     holdArmed = !holdArmed;
@@ -527,17 +804,23 @@ function attachListeners(): void {
   });
 
   releaseBtn.addEventListener('click', () => {
+    if (guidedRunning) {
+      return;
+    }
     releaseAllHeld();
     notice = 'Variant response released.';
     renderLive();
   });
 
   replayBtn.addEventListener('click', () => {
+    if (replaying || guidedRunning) {
+      return;
+    }
     void replayFixed();
   });
 
   resetBtn.addEventListener('click', () => {
-    if (replaying) {
+    if (replaying || guidedRunning) {
       return;
     }
     runs = { bug: null, fixed: null };
@@ -564,12 +847,35 @@ function attachListeners(): void {
 
   for (const button of modeButtons) {
     button.addEventListener('click', () => {
-      if (replaying) {
+      if (replaying || guidedRunning) {
         return;
       }
       const mode = button.dataset.mode as Mode;
       notice = `Loaded the ${mode} shop.`;
       loadShop(mode);
+    });
+  }
+
+  runDemoBtn.addEventListener('click', () => {
+    void runGuidedDemo();
+  });
+
+  for (const input of demoSizeInputs) {
+    input.addEventListener('change', () => {
+      if (guidedRunning || replaying) {
+        return;
+      }
+      const size = chosenDemoSize();
+      pickedSizeEl.textContent = size;
+      cartGotSizeEl.textContent = 'XS';
+      renderIllustration(size);
+      heroEl?.classList.remove('cw-art-hidden');
+      runs = { bug: null, fixed: null };
+      currentRun = null;
+      notice = '';
+      resetGuidedPanels(size);
+      demoProgressEl.textContent = 'One click runs the whole check on the live example shop.';
+      loadShop('bug');
     });
   }
 }
@@ -584,6 +890,7 @@ async function init(): Promise<void> {
     const payload = (await response.json()) as CataloguePayload;
     catalogue.variants = payload.variants;
     catalogue.byVariant = payload.byVariant;
+    catalogueReady = true;
   } catch (error) {
     console.error(error);
     notice = 'Could not load the local fixture catalogue.';
