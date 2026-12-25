@@ -1,5 +1,7 @@
 # CartWitness
 
+![OSS Club · Winter ’27](./oss-club-light.svg)
+
 You pick a medium shirt, tap **Add to cart**, and get an extra small. The shop was still looking up the new size when you tapped. A test that waits for the size lookup would miss the timing bug.
 
 CartWitness helps store developers reproduce that moment and check whether their fix works.
